@@ -1,0 +1,31 @@
+{
+  "dataset": "AlienKevin/SWE-ZERO-12M-trajectories",
+  "sample_size": 120,
+  "seed": 21,
+  "exit_status_counts": {
+    "incomplete": 118,
+    "Submitted": 2
+  },
+  "selection_counts": {
+    "true": 62,
+    "false": 58
+  },
+  "rows_with_bad_bash_blocks": 11,
+  "rows_with_multi_command_blocks": 56,
+  "rows_with_missing_thought": 37,
+  "rows_with_forbidden_test_or_build": 0,
+  "rows_with_exploration": 120,
+  "rows_with_edits": 80,
+  "rows_with_submit_signal": 13,
+  "rows_with_error_observation": 89,
+  "top_repos": {
+    "zhiburt/tabled": 6,
+    "conan-io/conan": 6,
+    "goplus/gop": 5,
+    "deepjavalibrary/djl": 5,
+    "salesforce/policy_sentry": 5,
+    "manusa/electronim": 4,
+    "googleapis/api-linter": 4,
+    "google/go-github": 4
+  }
+}

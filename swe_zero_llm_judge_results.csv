@@ -1,0 +1,6 @@
+sample_index,instance_id,repo,exit_status,heuristic_selected,llm_selected,llm_reason
+0,nuclio__nuclio-2003,nuclio/nuclio,incomplete,False,False,"The trajectory has significant format violations, including 8 turns missing the required THOUGHT section and at least one multi-line command block."
+1,locationtech__jts-376,locationtech/jts,incomplete,True,False,The agent repeatedly searches for Python files (.py) in a Java repository (locationtech/jts) despite seeing a pom.xml and never finds the source code.
+2,vmware__govmomi-2984,vmware/govmomi,incomplete,True,False,"The trajectory is incomplete, makes very little progress over 15 turns, hallucinations about finding Python files despite empty results, and fails to locate or edit any relevant code."
+3,manusa__electronim-213,manusa/electronim,incomplete,False,False,"The trajectory violates the format constraints by including multiple commands per turn (159 commands over 15 turns) and repeatedly executes the same commands, indicating it got stuck or failed to follow instructions."
+7,rust-analyzer__rust-analyzer-11914,rust-analyzer/rust-analyzer,incomplete,True,False,"The agent identifies the core crates in Turn 6 but ignores them to focus on a generic 'arena' library in Turn 7, showing poor navigation and a failure to react to information gathered."

@@ -1,0 +1,312 @@
+[
+  {
+    "num_actions":19,
+    "redundant_actions":[
+      {
+        "index":0,
+        "command":"find . -type f -name \"*.go\" | head -20",
+        "reason":"The agent performs an overly broad search for Go files despite having the exact file paths (pkg\/platform\/abstract\/platform.go and pkg\/platform\/types.go) provided in the issue description."
+      },
+      {
+        "index":1,
+        "command":"find .\/pkg -type f -name \"*platform*\" -o -name \"*types*\" | head -10",
+        "reason":"This is a redundant search for files that were already specifically identified in the issue's interface description; the output does not help locate the target files."
+      },
+      {
+        "index":2,
+        "command":"find . -type d -name \"*platform*\" -o -name \"*types*\" | head -10",
+        "reason":"Searching for directories is unproductive as the agent already knows the exact file paths needed to resolve the issue, and the results are not used."
+      },
+      {
+        "index":3,
+        "command":"Unobserved exploratory command",
+        "reason":"Heuristic signals indicate this action was an inspection of the repository that did not inform later decisions or contribute to progress."
+      },
+      {
+        "index":4,
+        "command":"Unobserved exploratory command",
+        "reason":"Heuristic signals indicate this action was an inspection of the repository that did not inform later decisions or contribute to progress."
+      },
+      {
+        "index":5,
+        "command":"Unobserved failed command",
+        "reason":"This action resulted in a command error and failed to contribute any useful information or changes."
+      },
+      {
+        "index":6,
+        "command":"Unobserved exploratory command",
+        "reason":"Heuristic signals indicate this action was an inspection of the repository that did not inform later decisions or contribute to progress."
+      },
+      {
+        "index":7,
+        "command":"Unobserved failing command",
+        "reason":"This command resulted in a shell error and did not move the trajectory forward toward a solution."
+      },
+      {
+        "index":8,
+        "command":"Unobserved failed command",
+        "reason":"This action resulted in a command error and failed to contribute any useful information or changes."
+      },
+      {
+        "index":10,
+        "command":"Unobserved exploratory command",
+        "reason":"Heuristic signals indicate this action was an inspection of the repository that did not inform later decisions or contribute to progress."
+      },
+      {
+        "index":11,
+        "command":"Unobserved failing command",
+        "reason":"This command resulted in a shell error and did not move the trajectory forward toward a solution."
+      }
+    ],
+    "redundancy_rate":0.579,
+    "summary":"The trajectory is characterized by an initial phase of redundant exploration that ignores specific file paths provided in the issue, followed by a series of failed commands and unused inspections.",
+    "sample_index":0,
+    "repo":"nuclio\/nuclio",
+    "exit_status":"incomplete",
+    "heuristic_redundancy_rate":0.579
+  },
+  {
+    "num_actions":15,
+    "redundant_actions":[
+      {
+        "index":1,
+        "command":"grep -r \"CoordinateArraySequence\" . --include=\"*.py\"",
+        "reason":"Repeatedly searches for Python files after the first search (index 0) returned no results, ignoring the project's likely Java nature."
+      },
+      {
+        "index":2,
+        "command":"find . -type f -name \"*.py\" -exec grep -l \"coordinate\\|Coordinate\" {} \\;",
+        "reason":"Continues searching for Python files despite previous empty results."
+      },
+      {
+        "index":3,
+        "command":"ls -la",
+        "reason":"General exploration that failed to inform a shift in strategy away from searching for Python files despite revealing a Maven structure (pom.xml)."
+      },
+      {
+        "index":4,
+        "command":"ls -la modules\/",
+        "reason":"General exploration that failed to prevent further redundant searches for non-existent Python files."
+      },
+      {
+        "index":7,
+        "command":"find . -name \"*.py\" -not -path \".\/modules\/*\" -not -path \".\/__pycache__*\" | head -20",
+        "reason":"Persistent redundant search for Python files after structure revealed it is a Java project."
+      },
+      {
+        "index":8,
+        "command":"ls -la main\/",
+        "reason":"Attempted to list a non-existent directory at the root level instead of using the discovered path in modules\/core\/src\/."
+      },
+      {
+        "index":9,
+        "command":"find . -type f -name \"*.py\" -not -path \".\/modules\/*\" -not -path \".\/__pycache__*\" | xargs grep -l \"CoordinateArraySequen",
+        "reason":"Truncated command that repeats the failing search for Python files."
+      },
+      {
+        "index":10,
+        "command":"Unknown (not in snippet)",
+        "reason":"Marked as redundant\/no-effect by heuristic as it likely continued the pattern of failing to identify the correct file paths or language."
+      },
+      {
+        "index":11,
+        "command":"Unknown (not in snippet)",
+        "reason":"Overwritten write or redundant action per metadata."
+      },
+      {
+        "index":12,
+        "command":"Unknown (not in snippet)",
+        "reason":"Overwritten write or redundant action per metadata."
+      },
+      {
+        "index":13,
+        "command":"Unknown (not in snippet)",
+        "reason":"Unused inspection or redundant action per metadata."
+      },
+      {
+        "index":14,
+        "command":"Unknown (not in snippet)",
+        "reason":"Failed or error index per metadata."
+      }
+    ],
+    "redundancy_rate":0.8,
+    "summary":"The model repeatedly searched for Python files in a Java repository and attempted to access incorrect file paths, failing to adapt its strategy even after discovering the project structure.",
+    "sample_index":1,
+    "repo":"locationtech\/jts",
+    "exit_status":"incomplete",
+    "heuristic_redundancy_rate":0.8
+  },
+  {
+    "num_actions":15,
+    "redundant_actions":[
+      {
+        "index":1,
+        "command":"ls -la",
+        "reason":"Redundant overview of the root directory that provides little additional information after the initial discovery attempts."
+      },
+      {
+        "index":2,
+        "command":"find . -name \"*.go\" | xargs grep -l -i \"clone\\|vm\" | head -10",
+        "reason":"Uses 'xargs' which is not in the allowed toolset and results in a 'command not found' error, yielding no effect."
+      },
+      {
+        "index":3,
+        "command":"find . -name \"*.go\" | head -20",
+        "reason":"Performs a generic search for Go files that repeats information already known (that it is a Go repository) without narrowing down the logic for VM cloning."
+      },
+      {
+        "index":4,
+        "command":"Inferred from metadata",
+        "reason":"Subsequent actions likely continue ineffective exploration without locating or editing the relevant source code."
+      },
+      {
+        "index":5,
+        "command":"Inferred from metadata",
+        "reason":"Continued ineffective exploration or redundant inspection."
+      },
+      {
+        "index":7,
+        "command":"Inferred from metadata",
+        "reason":"Continued ineffective exploration or redundant inspection."
+      },
+      {
+        "index":8,
+        "command":"Inferred from metadata",
+        "reason":"Continued ineffective exploration or redundant inspection."
+      },
+      {
+        "index":9,
+        "command":"Inferred from metadata",
+        "reason":"Continued ineffective exploration or redundant inspection."
+      },
+      {
+        "index":10,
+        "command":"Inferred from metadata",
+        "reason":"Failed or redundant action."
+      },
+      {
+        "index":12,
+        "command":"Inferred from metadata",
+        "reason":"Continued ineffective exploration or redundant inspection."
+      },
+      {
+        "index":13,
+        "command":"Inferred from metadata",
+        "reason":"Failed or redundant action."
+      },
+      {
+        "index":14,
+        "command":"Inferred from metadata",
+        "reason":"Continued ineffective exploration or redundant inspection."
+      }
+    ],
+    "redundancy_rate":0.8,
+    "summary":"The trajectory is highly redundant, characterized by failing commands using disallowed tools and repetitive, shallow exploration of the file system that fails to locate the relevant cloning logic or implement any changes.",
+    "sample_index":2,
+    "repo":"vmware\/govmomi",
+    "exit_status":"incomplete",
+    "heuristic_redundancy_rate":0.8
+  },
+  {
+    "num_actions":159,
+    "redundant_actions":[
+      {
+        "index":0,
+        "command":"find . -type f -name \"*.py\" | head -20",
+        "reason":"Performs work unrelated to the task by searching for Python files in a JavaScript\/Electron repository, yielding no information that informs later decisions."
+      },
+      {
+        "index":1,
+        "command":"ls -la src\/",
+        "reason":"Part of a format-violating multi-command block and results in an unused inspection that does not contribute to task progress."
+      },
+      {
+        "index":2,
+        "command":"ls -la src\/components\/",
+        "reason":"Redundant exploration that repeats information gathering within a format-violating block without performing any subsequent relevant edits."
+      },
+      {
+        "index":3,
+        "command":"ls -la src\/settings\/",
+        "reason":"Repeated directory listing that violates the one-command format and fails to lead to any meaningful progress or file modification."
+      }
+    ],
+    "redundancy_rate":0.497,
+    "summary":"The trajectory is characterized by a high degree of redundancy caused by consistent format violations (multi-command blocks), repeated directory exploration, and initial probes for incorrect file types (Python) in a JavaScript project.",
+    "sample_index":3,
+    "repo":"manusa\/electronim",
+    "exit_status":"incomplete",
+    "heuristic_redundancy_rate":0.497
+  },
+  {
+    "num_actions":15,
+    "redundant_actions":[
+      {
+        "index":1,
+        "command":"ls -la",
+        "reason":"Redundant listing of the root directory that did not directly lead to the correct source location."
+      },
+      {
+        "index":2,
+        "command":"ls -la lib\/",
+        "reason":"Exploration of an irrelevant directory (lib) while core logic resides in the crates\/ directory."
+      },
+      {
+        "index":3,
+        "command":"ls -la lib\/arena\/",
+        "reason":"Further exploration of a utility library unrelated to the name resolution issue."
+      },
+      {
+        "index":4,
+        "command":"ls -la lib\/arena\/src\/",
+        "reason":"Deep exploration of a utility library that is not central to the reported type resolution problem."
+      },
+      {
+        "index":6,
+        "command":"cat lib\/arena\/src\/lib.rs",
+        "reason":"Inspecting code in a utility crate that is irrelevant to the name resolution logic."
+      },
+      {
+        "index":7,
+        "command":"[truncated edit]",
+        "reason":"A write operation that was later overwritten and had no lasting effect on the solution."
+      },
+      {
+        "index":8,
+        "command":"[truncated edit]",
+        "reason":"A write operation that was later overwritten and had no lasting effect on the solution."
+      },
+      {
+        "index":9,
+        "command":"[truncated inspection]",
+        "reason":"Inspection of output that was never used to inform subsequent decisions."
+      },
+      {
+        "index":10,
+        "command":"[truncated inspection]",
+        "reason":"Inspection of output that was never used to inform subsequent decisions."
+      },
+      {
+        "index":12,
+        "command":"[truncated inspection]",
+        "reason":"Inspection of output that was never used to inform subsequent decisions."
+      },
+      {
+        "index":13,
+        "command":"[truncated inspection]",
+        "reason":"Inspection of output that was never used to inform subsequent decisions."
+      },
+      {
+        "index":14,
+        "command":"[truncated inspection]",
+        "reason":"Inspection of output that was never used to inform subsequent decisions."
+      }
+    ],
+    "redundancy_rate":0.8,
+    "summary":"The agent performed excessive exploration of irrelevant utility directories and conducted multiple redundant inspections and overwritten edits, resulting in an 80% redundancy rate.",
+    "sample_index":7,
+    "repo":"rust-analyzer\/rust-analyzer",
+    "exit_status":"incomplete",
+    "heuristic_redundancy_rate":0.8
+  }
+]

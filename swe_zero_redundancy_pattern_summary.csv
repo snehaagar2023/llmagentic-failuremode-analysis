@@ -1,0 +1,7 @@
+pattern,rows,avg_redundancy_rate,avg_actions,avg_redundant_actions,avg_repeated_exact,avg_failed_or_error,avg_unused_inspection,avg_overwritten_write
+format/noncompliance,3,0.625,64.33,34.0,24.67,2.0,8.0,0.67
+low-progress exploration,2,0.8,15.0,12.0,0.0,2.5,10.0,1.5
+wrong ecosystem/file-type search,2,0.8,15.0,12.0,0.0,2.5,10.0,1.5
+repeated/stuck loop,2,0.649,87.0,45.5,37.0,1.5,7.0,1.5
+hallucinated findings,1,0.8,15.0,12.0,0.0,3.0,12.0,0.0
+ignored useful evidence,1,0.8,15.0,12.0,0.0,0.0,10.0,2.0
